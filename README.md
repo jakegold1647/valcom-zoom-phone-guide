@@ -1,10 +1,14 @@
-# How to connect a Valcom V-9972 to Zoom Phone
+# Valcom V-9972 Zoom Phone Setup Guide
 
-This guide walks through one Generic SIP setup using a Valcom V-9972, an IP6000 head unit and the VIP-102B setup tool. It covers registration and call pickup. The screenshots use redacted or example values.
+Set up a Valcom V-9972 Universal Paging Interface on Zoom Phone with Generic SIP. This walkthrough uses an IP6000 head unit and VIP-102B. The annotated screenshots show where each Zoom value goes, using examples in place of private settings.
 
-[Jump to the annotated screenshots](#zoom-to-valcom-at-a-glance) · [Printable guide (PDF)](guide.pdf) · [Editable copy (Word)](guide.docx) · [Full-size field map (PNG)](assets/zoom-to-valcom.png)
+[Read the web guide](https://jakegold1647.github.io/valcom-zoom-phone-guide/) · [Jump to the annotated screenshots](#zoom-to-valcom-at-a-glance) · [Printable guide (PDF)](guide.pdf) · [Editable copy (Word)](guide.docx) · [Full-size field map (PNG)](assets/zoom-to-valcom.png)
 
-**Stuck on “Not available” or “No Answer”?** In this setup, Zoom’s **User Name** goes in Valcom’s **Phone Number** field. Zoom’s **Authorization ID** goes in **Authentication Name**. For voice calls, check that **Night Ring** is off.
+**Quick check for “Not available” or “No Answer”**
+
+- **If the V-9972 won’t register**, enter Zoom’s full **User Name** in **Phone Number** and **Authorization ID** in **Authentication Name**. The short extension belongs in **Caller ID Number**.
+- **If Zoom shows Online but the unit just rings**, check that **Night Ring** is off for voice calls.
+- **If the call connects but you only hear a click**, check [Paging Mode and the gateway license](#3-check-how-the-unit-hands-off-the-call) for this IP setup.
 
 ## How the two devices work together
 

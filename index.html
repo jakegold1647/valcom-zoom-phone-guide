@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valcom V-9972 Zoom Phone Setup Guide | SIP Paging</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22%23065f5a%22%2F%3E%3Cpath%20d%3D%22M3%2013v4m5-9v14m5-18v22m5-15v8m5-13v18m4-11v4%22%20stroke%3D%22white%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<meta name="description" content="Connect a Valcom V-9972 to Zoom Phone with Generic SIP. See which Zoom fields go where in VIP-102B and troubleshoot “Not available” and “No Answer” calls.">
+<link rel="canonical" href="https://jakegold1647.github.io/valcom-zoom-phone-guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Valcom V-9972 Zoom Phone Setup Guide">
+<meta property="og:description" content="Connect a Valcom V-9972 to Zoom Phone with Generic SIP. See which Zoom fields go where in VIP-102B and troubleshoot “Not available” and “No Answer” calls.">
+<meta property="og:url" content="https://jakegold1647.github.io/valcom-zoom-phone-guide/">
+<meta property="og:image" content="https://jakegold1647.github.io/valcom-zoom-phone-guide/assets/zoom-fields.png">
+<meta property="og:image:alt" content="Four Zoom Phone provisioning fields mapped to Valcom VIP-102B">
+<style>
+:root{color-scheme:light;--ink:#162b46;--link:#075f70;--line:#d6e1e7;--accent:#006f67}
+*{box-sizing:border-box}
+body{margin:0;color:#253954;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{width:min(1080px,90%);margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line);font-size:15px}
+header span{display:flex;align-items:center;gap:10px;font-weight:760;letter-spacing:.07em;font-size:13px;text-transform:uppercase;color:var(--ink)}
+header svg{color:var(--accent)}
+a{color:var(--link);text-underline-offset:.19em;text-decoration-thickness:1px}
+a:hover{color:#073fc3}
+a:focus-visible{outline:3px solid #b55d05;outline-offset:4px}
+article{min-width:0}
+main{display:grid;grid-template-columns:195px minmax(0,1fr);gap:clamp(36px,6vw,90px);padding:52px 0}
+nav{position:sticky;top:26px;align-self:start;display:grid;font-size:15px;gap:9px;line-height:1.45}
+nav strong{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 7px}
+nav a{text-decoration:none;color:#425770}
+nav a:hover{text-decoration:underline}
+nav .file{border-top:1px solid var(--line);padding-top:18px;margin-top:12px}
+.file{color:var(--link);font-weight:600}
+h1,h2,strong{color:var(--ink)}
+h1{font:700 clamp(34px,4.5vw,56px)/1.065 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.044em;margin:0 0 21px;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.19;letter-spacing:-.026em;margin:0 0 19px}
+.intro{font-size:1.15em;line-height:1.53;color:#435871;max-width:68ch}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:14px 25px;font-size:16px;font-weight:600;margin:25px 0 32px}
+.tools .main{background:#065f5a;color:white;border-radius:7px;padding:10px 18px;text-decoration:none}
+.tools .main:hover{background:#054b47}
+.quick{border-left:4px solid var(--accent);padding:22px 26px;background:#edf7f5;border-radius:0 8px 8px 0}
+.quick p{margin:0;font-size:1.08em;line-height:1.3}
+.quick ul{margin-bottom:0}
+section{margin:42px 0 0;border-top:1px solid var(--line);padding-top:32px}
+section:target h2{color:var(--accent)}
+ul{padding-left:1.25em}
+li{padding-left:4px;margin-top:.58em}
+li::marker{color:var(--accent)}
+figure{margin:14px 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.tab{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.95em;line-height:1.46}
+th,td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{color:white;background:var(--ink)}
+td:first-child{font-weight:600}
+tr:nth-child(even){background:#f6f9fa}
+code{font-size:.91em;overflow-wrap:anywhere}
+footer{display:flex;gap:18px;flex-wrap:wrap;font-size:.92em;padding:24px 0 42px;border-top:1px solid var(--line)}
+@media(max-width:820px){main{display:block;padding:32px 0}nav{display:none}body{font-size:16px}.quick{padding:18px}.tools{gap:15px 22px}section{margin-top:32px;padding-top:24px}th,td{padding:9px 7px;overflow-wrap:anywhere}table{font-size:.9em}header{padding:16px 0}.intro{font-size:17px}}
+@media print{body{font-size:11pt}main{display:block;padding:0}header,nav,.tools,footer{display:none}a{color:inherit}h2{break-after:avoid}tr,figure,.quick{break-inside:avoid}th{color:inherit}.wrap{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span><svg width="29" height="29" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 13v4m5-9v14m5-19v24m5-16v8m5-13v18m5-11v4"/></svg>IP paging</span><a href="https://github.com/jakegold1647/valcom-zoom-phone-guide">View on GitHub ↗</a></header>
+<main>
+<nav aria-label="On this page"><strong>On this page</strong>
+<a href="#how-the-two-devices-work-together">Equipment</a>
+<a href="#1-find-the-v-9972-from-the-head-unit">Find the V-9972</a>
+<a href="#2-get-the-right-account-from-zoom">Zoom provisioning</a>
+<a href="#3-check-how-the-unit-hands-off-the-call">Paging Mode</a>
+<a href="#zoom-to-valcom-at-a-glance">Screenshots</a>
+<a href="#4-match-the-zoom-and-valcom-fields">SIP field mapping</a>
+<a href="#5-push-the-settings-to-the-v-9972">Apply changes</a>
+<a href="#6-check-the-connection">Test the call</a>
+<a class="file" href="guide.pdf">Printable PDF ↓</a><a class="file" href="guide.docx">Editable Word guide ↓</a>
+</nav>
+<article>
+<h1>Valcom V-9972 <span style="white-space:nowrap">Zoom Phone</span> Setup Guide</h1>
+<p class="intro">Set up a Valcom V-9972 Universal Paging Interface on Zoom Phone with Generic SIP. This walkthrough uses an IP6000 head unit and VIP-102B. The annotated screenshots show where each Zoom value goes, using examples in place of private settings.</p>
+<div class="tools"><a class="main" href="#zoom-to-valcom-at-a-glance">See the SIP screenshots ↓</a><a href="assets/zoom-to-valcom.png">Full field map</a><a href="guide.pdf">PDF guide</a></div>
+<aside class="quick"><p><strong>Quick check for “Not available” or “No Answer”</strong></p>
+<ul>
+<li><strong>If the V-9972 won’t register</strong>, enter Zoom’s full <strong>User Name</strong> in <strong>Phone Number</strong> and <strong>Authorization ID</strong> in <strong>Authentication Name</strong>. The short extension belongs in <strong>Caller ID Number</strong>.</li>
+<li><strong>If Zoom shows Online but the unit just rings</strong>, check that <strong>Night Ring</strong> is off for voice calls.</li>
+<li><strong>If the call connects but you only hear a click</strong>, check <a href="#3-check-how-the-unit-hands-off-the-call">Paging Mode and the gateway license</a> for this IP setup.</li>
+</ul>
+</aside>
+<section id="how-the-two-devices-work-together">
+<h2>How the two devices work together</h2>
+<p><strong>Think of the IP6000 like a RUCKUS SmartZone controller.</strong> The V-9972 is like the access point you want to manage. Open the device manager on the head unit, select the V-9972, edit its settings and push the update to that one device.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>What you need</th>
+<th>What it does in this setup</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://www.valcom.com/vlc-product/ip6000-communication-software-hardware-package/">IP6000 head unit</a></td>
+<td>Its Windows desktop runs <a href="https://www.valcom.com/vip-set-up-tool/">VIP-102B</a>, the device manager you use to send settings to the V-9972.</td>
+</tr>
+<tr>
+<td><a href="https://www.valcom.com/vlc-product/universal-paging-interface/">Valcom V-9972</a></td>
+<td>This box signs in to Zoom Phone. When someone dials the paging extension, it answers and passes audio to your existing Valcom system.</td>
+</tr>
+</tbody></table></div>
+<p>Only the V-9972 registers with Zoom in this configuration.</p>
+</section>
+<section id="1-find-the-v-9972-from-the-head-unit">
+<h2>1. Find the V-9972 from the head unit</h2>
+<ul>
+<li>Check power and Ethernet on the V-9972. Find the <strong>MAC address</strong> on its label. You’ll match this hardware ID in both Valcom and Zoom.</li>
+<li>In a browser, open the IP6000’s management address. Sign in to the <strong>102B</strong> desktop and open <strong>VIP-102B</strong>. Expand <strong>Universal Page Interface</strong> on the left and select the matching MAC.</li>
+<li><strong>Missing from the list?</strong> Use <a href="https://www.valcom.com/wp-content/uploads/2025/12/VIP-102B-Reference-Manual-09112025.pdf#page=29">Communications → Scan Missing Devices</a> and check again.</li>
+<li>Select the V-9972 and click <strong>Communications → Scan Single Device</strong>. Stop if warned of unsaved edits. Back up the current settings privately with <strong>File → Save Snapshot As</strong>.</li>
+</ul>
+</section>
+<section id="2-get-the-right-account-from-zoom">
+<h2>2. Get the right account from Zoom</h2>
+<p>In <strong>Zoom Admin Center</strong>, go to <strong>Product configuration → Phone system → Phones &amp; Devices</strong>. Under <strong>Assigned</strong>, find the same MAC and check the extension people should dial.</p>
+<p><strong>If you’re adding the device for the first time</strong>, click <strong>Add</strong>, enter a name and the MAC, set <strong>Device Type</strong> to <strong>Other</strong>, assign it to the intended Zoom Phone user and save. If <strong>Other</strong> is missing, ask Zoom Support to enable <a href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061431">Generic SIP</a>. Zoom treats this setup as unsupported.</p>
+<p>Open <strong>Profile → Actions → Provision</strong>. Have an authorized admin review the terms. Keep <strong>SIP Account 1</strong> open beside VIP-102B. It contains the device password, so keep it private.</p>
+</section>
+<section id="3-check-how-the-unit-hands-off-the-call">
+<h2>3. Check how the unit hands off the call</h2>
+<p>In VIP-102B, select the V-9972. For this IP setup, choose <a href="https://www.valcom.com/wp-content/uploads/2025/12/VIP-102B-Reference-Manual-09112025.pdf#page=95">System → Paging Mode → Valcom</a>. This sends audio to the Valcom IP system. If the unit feeds an analog amplifier, leave its mode alone.</p>
+<p><strong>Can’t select Valcom?</strong> Check <a href="https://www.ipphone-warehouse.com/content/pdf/Valcom/valcom-v-9972-configuration-guide.pdf#page=13">Summary → Valcom Gateway Option</a> on the V-9972’s own web page. The <strong>L9972-2</strong> license unlocks this mode. Zoom can show <strong>Online</strong> even when this option is missing.</p>
+</section>
+<section id="zoom-to-valcom-at-a-glance">
+<h2>Zoom to Valcom at a glance</h2>
+<p>Match each numbered arrow to the same number on the V-9972. These screenshots show example settings with private values removed. Use the values from your own Zoom account.</p>
+<figure><a href="assets/zoom-fields.png"><img loading="lazy" width="1322" height="313" src="assets/zoom-fields.png" alt="Zoom SIP Account 1 rows. SIP Domain goes to Realm and the primary server. Split Outbound Proxy into host and port. User Name goes to Phone Number. Authorization ID goes to Authentication Name."></a></figure>
+<figure><a href="assets/valcom-sip.png"><img loading="lazy" width="1322" height="1231" src="assets/valcom-sip.png" alt="Valcom SIP 1. The Zoom SIP password goes in Secret. The short extension goes in Caller ID Number. The example shows SRTP enabled and Night Ring cleared."></a></figure>
+</section>
+<section id="4-match-the-zoom-and-valcom-fields">
+<h2>4. Match the Zoom and Valcom fields</h2>
+<p>On the IP6000 desktop, select the same V-9972 in VIP-102B and open <a href="https://www.valcom.com/wp-content/uploads/2025/12/VIP-102B-Reference-Manual-09112025.pdf#page=115">SIP → 1</a>.</p>
+<p><strong>Example</strong> — Say people dial <strong>4321</strong> to page. It’s tempting to type 4321 in <strong>Phone Number</strong>. That field takes Zoom’s full <strong>User Name</strong>. People still dial 4321.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Valcom field</th>
+<th>What to enter</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Phone Number</td>
+<td>Full Zoom <strong>User Name</strong></td>
+<td>The address the unit answers.</td>
+</tr>
+<tr>
+<td>Authentication Name</td>
+<td>Zoom <strong>Authorization ID</strong></td>
+<td>The ID Zoom checks at sign-in.</td>
+</tr>
+<tr>
+<td>Secret</td>
+<td>Device SIP password</td>
+<td>Pairs with the Authorization ID.</td>
+</tr>
+<tr>
+<td>Caller ID Number</td>
+<td>Short extension, e.g. <strong>4321</strong></td>
+<td>Sets caller ID. Zoom controls which extension rings.</td>
+</tr>
+<tr>
+<td>Realm</td>
+<td>Zoom <strong>SIP Domain</strong></td>
+<td>Identifies the login domain.</td>
+</tr>
+<tr>
+<td>SIP Servers → Primary</td>
+<td>Same <strong>SIP Domain</strong></td>
+<td>Tells the unit where to register.</td>
+</tr>
+<tr>
+<td>Outbound Proxy</td>
+<td>Hostname before the colon</td>
+<td>Zoom’s server for call setup.</td>
+</tr>
+<tr>
+<td>Outbound Port</td>
+<td>Number after the colon</td>
+<td>The port on that server.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Proxy example</strong> — Split <code>proxy.example.org:5091</code> into <code>proxy.example.org</code> and <code>5091</code>. Use the values Zoom gives you. In this example, the primary server and local SIP ports both stay at <strong>5061</strong>.</p>
+<ul>
+<li>Check <strong>Register</strong> so the V-9972 tells Zoom it’s available.</li>
+<li>Set <strong>Transport</strong> to <strong>TLS</strong> for both <strong>Accept</strong> and <strong>Originate</strong>. TLS 1.2 protects call setup.</li>
+<li>Enable <strong>SRTP</strong> and require media encryption to protect the voice audio.</li>
+<li>Clear <a href="https://www.ipphone-warehouse.com/content/pdf/Valcom/valcom-v-9972-configuration-guide.pdf#page=11">Night Ring</a>. When enabled, the unit rings and leaves the call unanswered.</li>
+</ul>
+</section>
+<section id="5-push-the-settings-to-the-v-9972">
+<h2>5. Push the settings to the V-9972</h2>
+<p>Use an approved window with backup paging available. The restart briefly interrupts service.</p>
+<ul>
+<li>Click <strong>Apply</strong> to save your edits in VIP-102B. The V-9972 still has its old settings.</li>
+<li>Select the V-9972. Click <a href="https://www.valcom.com/wp-content/uploads/2025/12/VIP-102B-Reference-Manual-09112025.pdf#page=31">Communications → Update Single Device</a> to push the edits.</li>
+<li>Confirm the restart for that unit only. If you deferred it, <strong>Reset Single Device</strong> reboots the V-9972 with the new settings.</li>
+</ul>
+</section>
+<section id="6-check-the-connection">
+<h2>6. Check the connection</h2>
+<p><strong>Before calling</strong>, look for <strong>Registered</strong> in VIP-102B under <strong>SIP → Status</strong> and <strong>Online</strong> in Zoom. If they disagree after refreshing, recheck the MAC, both IDs and the proxy port.</p>
+<p><strong>A call can broadcast immediately.</strong> During an approved test, dial the extension from Zoom Phone. Check <a href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0057865">Phone system → Logs → Calls</a>. For <strong>No Answer</strong>, check Night Ring and the extension assignment. If the V-9972 answered but you only heard a click, revisit step 3.</p>
+</section>
+</article>
+</main>
+<footer><a href="guide.pdf">Printable PDF</a><a href="guide.docx">Word document</a><a href="https://github.com/jakegold1647/valcom-zoom-phone-guide/issues">Suggest a correction on GitHub</a></footer>
+</div>
+</body>
+</html>
